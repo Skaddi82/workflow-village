@@ -10,7 +10,7 @@ It is one n8n workflow that sends a web page. You open that page in the browser 
 
 ## What you need
 
-- n8n with the n8n API and Data Tables. Tested with version 2.47.5, self-hosted.
+- n8n with the n8n API and Data Tables. Tested with versions 2.50.20 and 3.7.6, self-hosted.
 - The free trial of n8n Cloud has no API, so it does not work there. Paid n8n Cloud should work, but it is not tested there.
 - No other service. No AI account.
 
@@ -24,6 +24,15 @@ It is one n8n workflow that sends a web page. You open that page in the browser 
 
 The same steps are in the yellow note inside the workflow.
 
+### Only the demo shows up in n8n 3?
+
+If you enter the village key and the page says "n8n cannot be reached.", you may have an older copy of the file. There are two ways to fix it:
+
+- Open the nodes **Village data** and **Mark as fixed**, set **Allowed Origins (CORS)** to `*` in both and publish the workflow again. Saving alone is not enough.
+- Or unpublish the old workflow first, import the new file, pick your credentials again and publish it.
+
+Leave **Authentication** on **JWT Auth**. With *None*, anyone who can reach the address could read your village and put out fires, and so could any website you visit.
+
 ## Emails about new fires (optional)
 
 The workflow has a second part called **Fire watch**. It is off at first. Once you switch it on, it checks every 15 minutes, day and night, and sends one email about new fires and one when they are out. The notes in the workflow explain how to switch it on and how to use Slack or Telegram instead.
@@ -33,8 +42,8 @@ The workflow has a second part called **Fire watch**. It is off at first. Once y
 - It sees only what n8n stores. If a workflow does not save its clean runs, the village cannot know that it works again. Then you put out the fire by hand with **Mark as fixed**.
 - It is not live. The page asks n8n every 5 minutes. You can change that.
 - It costs executions on n8n Cloud. Every 5 minutes for 8 hours is 96 executions a day for each open tab. A hidden tab does not ask. The cost note in the workflow has a table. Self-hosted n8n has no such limit.
-- It writes to your n8n database. n8n copies the whole workflow into its database for every run, about 1 MB here because the pictures are inside. n8n clears these copies later, by default after an hour or two.
-- Every visit counts, even without the key. Opening the page is one execution and one copy of about 1 MB, so 1,000 visits are 1,000 executions and about 1 GB until n8n cleans up. Do not post the address of your village in public.
+- It writes to your n8n database. n8n copies the whole workflow into its database for every run, about 1.3 MB here because the pictures are inside. n8n clears these copies later, by default after an hour or two.
+- Every visit counts, even without the key. Opening the page is one execution and one copy of about 1.3 MB, so 1,000 visits are 1,000 executions and about 1.3 GB until n8n cleans up. Do not post the address of your village in public.
 - It misses one kind of timeout. A timeout set in the workflow settings counts as a failure. A timeout set for the whole n8n looks like a stop by hand, so that house does not burn.
 - It has one key. Whoever has it can read all workflow names and error texts and mark fires as fixed. There is no read-only key.
 - So far it has only run in Chrome. Safari and Firefox are not tested.

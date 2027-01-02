@@ -16,13 +16,18 @@ It is one n8n workflow that sends a web page. You open that page in the browser 
 
 ## Setup
 
-1. Download [`workflow-village.json`](workflow-village.json). In n8n, make a new workflow and choose **Import from File** in the menu at the top right.
+1. Download [`workflow-village.json`](workflow-village.json). In n8n, make a new workflow and open the menu **…** next to its name and choose **Import** (in n8n 3 **Import JSON**).
 2. In **Settings > n8n API**, create a key. Under **Scopes** choose **Custom** and tick only `workflow:list`, `execution:list` and `execution:read`. Under **Expiration** pick a date and write it down: after that day the village cannot read n8n until you put in a new key. If your n8n has no scopes to choose, the key can do everything your account can.
 3. Create an **n8n API** credential with this key. The base URL is the address of your n8n plus `/api/v1`. Pick the credential in all six n8n nodes.
 4. Create a **JWT Auth** credential and change only the **Secret**. Use at least 24 random characters. This is your village key. Pick the credential in the nodes **Village data** and **Mark as fixed**.
-5. Publish the workflow, open `https://<your n8n>/webhook/village` and enter the village key. After a reload you enter it again. For a screen that is always on, tick **Keep me signed in on this screen**.
+5. In the workflow, open the menu **…** at the top, choose **Settings** and set both **Save successful production executions** and **Save failed production executions** to **Do not save**. Save. Importing a file does not carry this over, and without it every refresh stays in your database together with a copy of all your workflows. A tab left open can then add 1 GB a day or more.
+6. Publish the workflow, open `https://<your n8n>/webhook/village` and enter the village key. After a reload you enter it again. For a screen that is always on, tick **Keep me signed in on this screen**.
 
 The same steps are in the yellow note inside the workflow.
+
+### Only the demo shows up, although the key is right?
+
+A file downloaded before January 2, 2027 loses the two data addresses on import. Open the node **Village data** and set **Path** to `village-data`, open **Mark as fixed** and set **Path** to `village-fixed`, then publish again. Also do step 5. If it still shows the demo in n8n 3, do the next part too.
 
 ### Only the demo shows up in n8n 3?
 
@@ -42,7 +47,7 @@ The workflow has a second part called **Fire watch**. It is off at first. Once y
 - It sees only what n8n stores. If a workflow does not save its clean runs, the village cannot know that it works again. Then you put out the fire by hand with **Mark as fixed**.
 - It is not live. The page asks n8n every 5 minutes. You can change that.
 - It costs executions on n8n Cloud. Every 5 minutes for 8 hours is 96 executions a day for each open tab. A hidden tab does not ask. The cost note in the workflow has a table. Self-hosted n8n has no such limit.
-- It writes to your n8n database. n8n copies the whole workflow into its database for every run, about 1.3 MB here because the pictures are inside. n8n clears these copies later, by default after an hour or two.
+- It writes to your n8n database. n8n copies the whole workflow into its database for every run, about 1.3 MB here because the pictures are inside. With **Do not save** (step 5), n8n marks these copies for deletion and clears them later. Without it they stay much longer, by default 14 days, and they also hold the names and errors the village read.
 - Every visit counts, even without the key. Opening the page is one execution and one copy of about 1.3 MB, so 1,000 visits are 1,000 executions and about 1.3 GB until n8n cleans up. Do not post the address of your village in public.
 - It misses one kind of timeout. A timeout set in the workflow settings counts as a failure. A timeout set for the whole n8n looks like a stop by hand, so that house does not burn.
 - It has one key. Whoever has it can read all workflow names and error texts and mark fires as fixed. There is no read-only key.

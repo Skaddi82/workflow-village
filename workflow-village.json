@@ -11,7 +11,7 @@
         -920
       ],
       "parameters": {
-        "content": "### How it works\nEvery published workflow is a house. While it runs, the windows glow and the chimney smokes. When it fails, the house burns and the fire engine comes. The fire goes out after the next clean run.\n\nOne webhook sends the page. A second one sends names, times and error messages, but only with your key. An optional fire watch emails you about new fires.\n\n### Setup\n1. Create a key in **Settings > n8n API**. Scopes: **Custom**, only *workflow:list*, *execution:list* and *execution:read*. **It expires on the date you choose**, so note it here: ________. [The free trial of n8n Cloud has no API.](https://docs.n8n.io/api/)\n2. Create an **n8n API** credential with this key and your base URL, ending in `/api/v1`. Pick it in all six n8n nodes.\n3. Create a **JWT Auth** credential. Change only the **Secret**: at least **24 random characters**, because n8n does not slow down guessing. This is the village key. Pick the credential in **Village data** and **Mark as fixed**. Whoever has the key can read all names and errors and **put out fires**.\n4. Publish, open `https://<your n8n>/webhook/village` and enter the key. It stays in the open page only. For a screen that is always on, tick **Keep me signed in**: this puts the key in the address.\n\nTested with n8n 2.50.20 and 3.7.6, needs **Data Tables**. If your n8n offers no permissions for API keys, the key can do everything your account can.\n\n### Customization\nSet REFRESH_MINUTES in **Describe the village**. Read the cost note first.\n\nMap, houses and residents are AI-generated images (Google Gemini).",
+        "content": "### How it works\nEvery published workflow is a house. While it runs, the windows glow and the chimney smokes. When it fails, the house burns and the fire engine comes. The fire goes out after the next clean run.\n\nOne webhook sends the page. A second one sends names, times and error messages, but only with your key. An optional fire watch emails you about new fires.\n\n### Setup\n1. Create a key in **Settings > n8n API**. Scopes: **Custom**, only *workflow:list*, *execution:list* and *execution:read*. **It expires on the date you choose**, so note it here: ________. [The free trial of n8n Cloud has no API.](https://docs.n8n.io/api/)\n2. Create an **n8n API** credential with this key and your base URL, ending in `/api/v1`. Pick it in all six n8n nodes.\n3. Create a **JWT Auth** credential. Change only the **Secret**: at least **24 random characters**, because n8n does not slow down guessing. This is the village key. Pick the credential in **Village data** and **Mark as fixed**. Whoever has the key can read all names and errors and **put out fires**.\n4. Set **… > Settings** > *Save successful* and *Save failed production executions* to **Do not save**. An import drops this, and without it a tab left open can add 1 GB a day or more to your database.\n5. Publish, open `https://<your n8n>/webhook/village` and enter the key. For a screen that is always on, tick **Keep me signed in**: this puts the key in the address.\n\nTested with n8n 2.50.20 and 3.7.6, needs **Data Tables**. If your n8n offers no permissions for API keys, the key can do everything your account can.\n\n### Customization\nSet REFRESH_MINUTES in **Describe the village**. Read the cost note first.\n\nMap, houses and residents are AI-generated images (Google Gemini).",
         "height": 660,
         "width": 600
       }
@@ -74,7 +74,7 @@
         -400
       ],
       "parameters": {
-        "content": "## Privacy and disk\nThe page sends no key, only a pass that ends after ten minutes. n8n copies this workflow into its database every run, about 1.3 MB because of the pictures, but not the names and errors it read. Default cleanup: after an hour or two.",
+        "content": "## Privacy and disk\nThe page sends no key, only a pass that ends after ten minutes. n8n copies this workflow into its database every run, about 1.3 MB because of the pictures, and with **Do not save** it clears the copies later. Without that setting it also keeps the names and errors it read, usually for 14 days.",
         "height": 370,
         "width": 500,
         "color": 7
@@ -243,7 +243,7 @@
           "allowedOrigins": "*"
         }
       },
-      "webhookId": "village-data"
+      "webhookId": "wv-data"
     },
     {
       "id": "list",
@@ -532,7 +532,7 @@
           "allowedOrigins": "*"
         }
       },
-      "webhookId": "village-fixed"
+      "webhookId": "wv-fixed"
     },
     {
       "id": "fixcheck",
